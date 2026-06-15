@@ -1,0 +1,461 @@
+@import url('https://fonts.googleapis.com/css2?family=Tiro+Bangla&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Poppins&display=swap'); 
+@import url("https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"); 
+:root{
+    --primary:#0f3d2e;
+    --primary-dark:#08251c;
+    --bg:#f7f9f8;
+    --card:#ffffff;
+    --text:#1f2937;
+    --text-light:#6b7280;
+    --border:#e5e7eb;
+    --shadow:0 10px 30px rgba(0,0,0,.08);
+}
+
+/* ================= DARK THEME ================= */
+
+body.dark{
+    --bg:#081410;
+    --card:#102019;
+    --text:#f8fafc;
+    --text-light:#cbd5e1;
+    --border:#1f3a2d;
+}
+
+/* ================= RESET ================= */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:"Tiro Bangla", serif;
+    background:var(--bg);
+    color:var(--text);
+    line-height:1.7;
+    transition:.3s;
+}
+
+img{
+    max-width:100%;
+    display:block;
+}
+
+a{
+    text-decoration:none;
+    color:inherit;
+}
+
+section{
+    padding:80px 8%;
+}
+
+/* ================= HEADER ================= */
+
+.header{
+    position:sticky;
+    top:0;
+    z-index:1000;
+    background:var(--primary);
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:14px 8%;
+    box-shadow:var(--shadow);
+}
+
+.logo{
+    display:flex;
+    align-items:center;
+    gap:12px;
+}
+
+.logo img{
+    filter:invert(1);
+    width:55px;
+}
+
+.logo h1{
+    color:#fff;
+    font-size:1.4rem;
+}
+
+.logo p{
+    color:#d1d5db;
+    font-size:.8rem;
+}
+
+.nav{
+    display:flex;
+    gap:24px;
+}
+
+.nav a{
+    color:#fff;
+    font-size:1rem;
+    transition:.3s;
+}
+
+.nav a.current{
+    color:#ffd54f;
+    font-weight:bold;
+}
+
+.nav a:hover{
+    opacity:.8;
+}
+
+.header-buttons{
+    display:flex;
+    gap:10px;
+}
+
+.header-buttons button{
+    border:none;
+    width:42px;
+    height:42px;
+    border-radius:10px;
+    cursor:pointer;
+    font-size:1rem;
+}
+
+#menuBtn{
+    display:none;
+}
+
+/* ================= HERO ================= */
+
+.hero{
+    width: 100vw;
+    height: auto;
+    background:
+    linear-gradient(
+    rgba(0,0,0,.65),
+    rgba(0,0,0,.65)),
+    url("bg.jpg");
+    background-size:cover;
+    background-position:center;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+}
+
+.overlay{
+    max-width:850px;
+    color:white;
+}
+
+.tag{
+    display:inline-block;
+    padding:8px 18px;
+    background:rgba(255,255,255,.15);
+    border-radius:30px;
+    margin-bottom:20px;
+}
+
+.hero h2{
+    font-size:1.4rem;
+    margin-bottom:10px;
+}
+
+.hero h1{
+    font-size:3rem;
+    margin-bottom:15px;
+}
+
+.hero p{
+    font-size:1.1rem;
+}
+
+.hero-buttons{
+    margin-top:30px;
+    display:flex;
+    justify-content:center;
+    gap:15px;
+    flex-wrap:wrap;
+}
+
+.hero-buttons a{
+    padding:12px 24px;
+    border-radius:10px;
+    background:white;
+    color:var(--primary);
+    font-weight:bold;
+}
+
+
+/* ================= COMMON ================= */
+.section-title{
+    text-align:center;
+    margin-bottom:20px;
+}
+
+.section-title h2{
+    font-size:2rem;
+}
+
+/* ================= ABOUT ================= */
+
+.about-container{
+    display:grid;
+    grid-template-columns: 2fr 1fr;
+    gap:30px;
+    
+}
+
+.about-text,
+.quote-card{    
+    background:var(--card);
+    padding:25px;
+    border-radius:16px;
+    box-shadow:var(--shadow);
+    text-align: justify;
+}
+
+.quote-card{
+    text-align:center;
+}
+
+.quote{
+    font-size:1.1rem;
+    margin:20px 0;
+}
+
+/* ================= SUBJECT ================= */
+
+.subject-grid{
+    display:grid;
+    grid-template-columns: repeat(4,1fr);
+    gap:25px;
+    
+}
+
+.subject-card{
+    background:var(--card);
+    padding:25px;
+    border-radius:16px;
+    text-align:center;
+    box-shadow:var(--shadow);
+    transition:.3s;
+    position: relative;
+    overflow: hidden;
+}
+
+.subject-card i{
+    font-size:2rem;
+    height:50px;
+    width:50px;
+    border-radius: 50%;
+    background: var(--primary);
+    color:#fff;
+    margin:auto;
+    margin-bottom:15px;
+    align-content: center;
+}
+.subject-card:not(.lock):hover{
+    transform:translateY(-8px);
+}
+.subject-card.lock:before{
+    content:"";
+    display: block;
+    height:100%;
+    width:100%;
+    position: absolute;
+    top:0;
+    left:0;
+    background:#1d223aad;
+    text-align: center;
+    align-content: center;        
+}
+.subject-card.lock:after{
+    content:"";
+    display: block;
+    height:50px;
+    width:50px;
+    position: absolute;
+    top:50%;
+    left:50%;
+    transform: translate(-50%,-50%);
+    background: url("lock.png") no-repeat center center / cover;
+    filter:invert(1);
+    text-align: center;
+    align-content: center;    
+}
+
+/* ================= ALERT BOX================= */
+.alert{
+    position: absolute;
+    top:50%;
+    left:50%;
+    transform: translate(-50%);
+    background:var(--card) ;
+    color:var(--text);
+    box-shadow:var(--shadow);
+    padding:20px;
+    border-radius: 8px;
+    text-align: center;
+    display: none;
+}
+
+/* ================= NOTICE ================= */
+
+.notice-box{
+    background:var(--card);
+    padding:30px;
+    border-radius:16px;
+    box-shadow:var(--shadow);
+    text-align: justify;
+}
+.notice-box a{
+    padding:5px 24px;
+    display: inline-block;
+    margin-top:10px;
+    border-radius:10px;
+    background:var(--text);
+    color:var(--card);
+    font-weight:bold;    
+}
+/* ================= CONTACT 👍 ================= */
+
+.contact-grid{
+    font-family:"Poppins", serif;
+    display:grid;
+    grid-template-columns:  repeat(3,1fr);
+    gap:25px;    
+}
+
+.contact-card{
+    background:var(--card);
+    padding:25px;
+    text-align:center;
+    border-radius:16px;
+    font-family:"Poppins", serif;
+    box-shadow:var(--shadow);
+}
+
+/* ================= FOOTER 👍 ================= */
+
+footer{
+    background:var(--primary);
+    color:white;
+    text-align:center;
+    padding:50px 20px;
+
+}
+
+.footer-logo img{
+    width:70px;
+    filter:invert(1);    
+    margin:auto;
+    margin-bottom:15px;
+}
+
+.copyright{
+    margin-top:20px;
+    opacity:.8;
+}
+
+/* ================= TOP BUTTON 👍================= */
+
+#topBtn{
+    position:fixed;
+    right:20px;
+    bottom:20px;
+    width:50px;
+    height:50px;
+    border:none;
+    border-radius:50%;
+    background:var(--primary);    
+    color:white;
+    cursor:pointer;
+    display:none;
+    box-shadow:0 0 10px rgb(255,255,255);
+
+}
+
+/* ================= TABLET ================= */
+
+@media(max-width:900px){
+
+
+    .subject-grid{
+        grid-template-columns:repeat(2,1fr);
+    }
+    .contact-grid{
+        grid-template-columns:1fr;
+    }
+
+    .about-container{
+        grid-template-columns: 1fr;
+    }
+
+}
+
+/* ================= MOBILE ================= */
+
+@media(max-width:768px){
+
+    #menuBtn{
+        display:block;
+    }
+
+    .nav{
+        position:fixed;
+        top:0;
+        left:-100%;
+        width:280px;
+        height:100vh;
+        background:var(--primary);
+        flex-direction:column;
+        padding-top:100px;
+        transition:.4s;
+    }
+
+    .nav.active{
+        left:0;
+    }
+
+    .nav a{
+        padding:15px 25px;
+    }
+
+    .hero h1{
+        font-size:2rem;
+    }
+
+    .hero h2{
+        font-size:1.1rem;
+    }
+
+}
+
+/* ================= SMALL MOBILE ================= */
+
+@media(max-width:500px){
+   .hero{
+      width: 100vw;
+      height: auto;
+   }
+    section{
+        padding:30px 5%;
+    }
+
+    .lesson-grid,.subject-grid{
+        grid-template-columns:1fr;
+    }
+    .logo h1{
+        font-size:1rem;
+    }
+
+    .logo p{
+        display:none;
+    }
+
+}    

@@ -1,0 +1,152 @@
+/* ================= SEARCH ================= */
+
+.search-section{
+    text-align:center;
+}
+
+.search-box{
+    margin-top:20px;
+    display:flex;
+    justify-content:center;
+    gap:10px;
+    font-family:"Tiro Bangla", serif;        
+}
+
+.search-box input{
+    width:500px;
+    max-width:100%;
+    padding:14px;
+    border:1px solid var(--border);
+    border-radius:10px;
+    font-family:"Tiro Bangla", serif;
+}    
+.search-box input::placeholder {
+    color:#0f3d2e80;
+}
+
+.search-box button{
+    padding:14px 20px;
+    border:none;
+    border-radius:10px;
+    background:var(--primary);
+    color:white;
+    cursor:pointer;
+    font-family:"Tiro Bangla", serif;
+}
+
+/* ================= LESSON ================= */
+
+.lesson-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:20px;
+}
+
+.lesson-card{
+    background:var(--card);
+    border-radius:16px;
+    box-shadow:0 0 3px #000;
+    transition:.3s;
+    position: relative;
+    overflow: hidden;    
+    text-align: center;
+}
+.lesson-card img {
+    width: 100%;
+    height: auto;
+}
+.lesson-card:not(.lock):hover{
+    transform:translateY(-8px);
+}
+.lesson-card.lock:before{
+    content:"";
+    display: block;
+    height:100%;
+    width:100%;
+    position: absolute;
+    top:0;
+    left:0;
+    background:#1d223aad;
+    text-align: center;
+    align-content: center;    
+}
+.lesson-card.lock:after{
+    content:"";
+    display: block;
+    height:50px;
+    width:50px;
+    position: absolute;
+    top:50%;
+    left:50%;
+    transform: translate(-50%,-50%);
+    background: url("lock.png") no-repeat center center / cover;
+    filter:invert(1);
+    text-align: center;
+    align-content: center;    
+}
+
+/* ================= ALERT BOX================= */
+.alert{
+    position: absolute;
+    top:50%;
+    left:50%;
+    transform: translate(-50%);
+    background:var(--card) ;
+    color:var(--text);
+    box-shadow:var(--shadow);
+    padding:20px;
+    border-radius: 8px;
+    text-align: center;
+    display: none;
+}
+
+/* ================= TEMPLATE ================= */
+.template{
+    padding: 2rem;
+}
+.template img{
+    width: 100%;
+    height: auto;
+}
+.template p{
+    font-size:1.1rem;    
+}
+.template pre{
+    font-size:1.1rem;
+    overflow: scroll;
+    font-family: "Tiro Bangla", serif;
+}
+.template pre h2{
+   text-align: center; 
+   font-size: 2rem;
+}
+.template .pdf{
+    background: var(--primary);
+    color: white;
+    padding: 10px;
+    border-radius: 14px;
+}
+.template .pdf i{
+    font-size: 3rem;
+}
+
+/* ================= SMALL MOBILE ================= */
+
+@media(max-width:500px){
+    .lesson-grid{
+        grid-template-columns:1fr;
+        margin: 0 4rem;
+    }
+    .template pre h2{
+        font-size:1.1rem;
+    }
+
+    .template p{
+        font-size:.8rem;
+    }
+    .template pre{
+        font-size:.8rem;
+    }
+    
+
+}    
